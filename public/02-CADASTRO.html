@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoPetCare - Cadastro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #073b5c;
+            --primary-light: #0d5a8f;
+            --accent: #ff6b35;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --border-gray: #ddd;
+            --light-gray: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Manrope', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(7, 59, 92, 0.1);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        .password-requirements {
+            background: var(--light-gray);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+        }
+
+        .password-requirements ul {
+            list-style: none;
+            margin: 5px 0 0 0;
+        }
+
+        .password-requirements li {
+            padding: 3px 0;
+            color: var(--text-light);
+        }
+
+        .password-requirements li.valid {
+            color: var(--success);
+        }
+
+        .password-requirements li.invalid {
+            color: var(--danger);
+        }
+
+        .password-requirements li::before {
+            content: "✓ ";
+            margin-right: 5px;
+        }
+
+        .password-requirements li.invalid::before {
+            content: "✗ ";
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.success {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            border-left: 4px solid var(--success);
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+            border-left: 4px solid var(--danger);
+            display: block;
+        }
+
+        .message.loading {
+            background: rgba(7, 59, 92, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(7, 59, 92, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .link-section {
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 15px;
+        }
+
+        .link-section a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .link-section a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐾 NeoPetCare</h1>
+            <p>Crie sua conta</p>
+        </div>
+
+        <div class="content">
+            <form id="cadastroForm">
+                <div id="cadastroMessage" class="message"></div>
+
+                <div class="form-group">
+                    <label for="nome" class="required">Nome Completo</label>
+                    <input 
+                        type="text" 
+                        id="nome" 
+                        placeholder="João Silva" 
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="required">E-mail</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="seu@email.com" 
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senha" class="required">Senha (mín. 8 caracteres)</label>
+                    <input 
+                        type="password" 
+                        id="senha" 
+                        placeholder="••••••••" 
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+                    <div class="password-requirements">
+                        <p><strong>Requisitos da senha:</strong></p>
+                        <ul id="passwordChecks">
+                            <li id="check-length">Mínimo 8 caracteres</li>
+                            <li id="check-upper">Letra maiúscula</li>
+                            <li id="check-lower">Letra minúscula</li>
+                            <li id="check-number">Número</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="senhaConfirm" class="required">Confirmar Senha</label>
+                    <input 
+                        type="password" 
+                        id="senhaConfirm" 
+                        placeholder="••••••••" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    Criar Conta
+                </button>
+
+                <div class="link-section">
+                    Já tem conta?
+                    <a onclick="mudarFormulario('login')">Faça login aqui</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        const form = document.getElementById('cadastroForm');
+        const messageDiv = document.getElementById('cadastroMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const senhaInput = document.getElementById('senha');
+
+        // Validação em tempo real da senha
+        senhaInput.addEventListener('input', validarSenha);
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleCadastro();
+        });
+
+        function validarSenha() {
+            const senha = senhaInput.value;
+
+            const hasLength = senha.length >= 8;
+            const hasUpper = /[A-Z]/.test(senha);
+            const hasLower = /[a-z]/.test(senha);
+            const hasNumber = /[0-9]/.test(senha);
+
+            updateCheck('check-length', hasLength);
+            updateCheck('check-upper', hasUpper);
+            updateCheck('check-lower', hasLower);
+            updateCheck('check-number', hasNumber);
+        }
+
+        function updateCheck(id, isValid) {
+            const element = document.getElementById(id);
+            if (isValid) {
+                element.classList.remove('invalid');
+                element.classList.add('valid');
+            } else {
+                element.classList.remove('valid');
+                element.classList.add('invalid');
+            }
+        }
+
+        async function handleCadastro() {
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const senha = document.getElementById('senha').value;
+            const senhaConfirm = document.getElementById('senhaConfirm').value;
+
+            // Validações
+            if (!nome || !email || !senha || !senhaConfirm) {
+                showMessage('Por favor, preencha todos os campos', 'error');
+                return;
+            }
+
+            if (nome.length < 2) {
+                showMessage('Nome deve ter no mínimo 2 caracteres', 'error');
+                return;
+            }
+
+            if (senha.length < 8) {
+                showMessage('Senha deve ter no mínimo 8 caracteres', 'error');
+                return;
+            }
+
+            if (senha !== senhaConfirm) {
+                showMessage('As senhas não conferem', 'error');
+                return;
+            }
+
+            // Validar requisitos de senha
+            const hasUpper = /[A-Z]/.test(senha);
+            const hasLower = /[a-z]/.test(senha);
+            const hasNumber = /[0-9]/.test(senha);
+
+            if (!hasUpper || !hasLower || !hasNumber) {
+                showMessage('Senha deve conter maiúsculas, minúsculas e números', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            showMessage('Criando sua conta...', 'loading');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: nome, email, password: senha }),
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage(`✅ Bem-vindo, ${data.user.name}! Sua conta foi criada.`, 'success');
+                    form.reset();
+                    
+                    setTimeout(() => {
+                        alert('Conta criada com sucesso!\n\nRedirecionando para o login...');
+                        // window.location.href = '/login';
+                    }, 1500);
+                } else {
+                    showMessage(data.error || 'Erro ao criar conta. Tente outro email.', 'error');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                showMessage('Erro ao conectar com o servidor.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+        }
+
+        function mudarFormulario(tipo) {
+            alert(`Formulário de ${tipo} virá em breve!`);
+        }
+
+        console.log('✅ Formulário de CADASTRO carregado');
+    </script>
+</body>
+</html>

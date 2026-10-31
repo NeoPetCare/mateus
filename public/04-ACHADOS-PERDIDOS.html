@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoPetCare - Achados e Perdidos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #073b5c;
+            --primary-light: #0d5a8f;
+            --accent: #ff6b35;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --border-gray: #ddd;
+            --light-gray: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Manrope', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 550px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(7, 59, 92, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.success {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            border-left: 4px solid var(--success);
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+            border-left: 4px solid var(--danger);
+            display: block;
+        }
+
+        .message.loading {
+            background: rgba(7, 59, 92, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(7, 59, 92, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-box {
+            background: var(--light-gray);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+        }
+
+        .status-badge.perdido {
+            background: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐾 NeoPetCare</h1>
+            <p>Achados e Perdidos</p>
+        </div>
+
+        <div class="content">
+            <form id="reportForm">
+                <div id="reportMessage" class="message"></div>
+
+                <div class="info-box">
+                    Ajude a reencontrar um animal perdido ou reporte um que você encontrou
+                </div>
+
+                <div class="form-group">
+                    <label for="status" class="required">Tipo de Reporte</label>
+                    <select id="status" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="perdido">🔴 Animal Perdido</option>
+                        <option value="encontrado">🟢 Animal Encontrado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nome" class="required">Seu Nome</label>
+                    <input 
+                        type="text" 
+                        id="nome" 
+                        placeholder="João Silva" 
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">E-mail</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="seu@email.com" 
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone" class="required">Telefone</label>
+                        <input 
+                            type="tel" 
+                            id="telefone" 
+                            placeholder="(31) 99999-9999" 
+                            pattern="[\d\s\-\(\)]+"
+                            maxlength="20"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="animal" class="required">Tipo de Animal</label>
+                    <input 
+                        type="text" 
+                        id="animal" 
+                        placeholder="Ex: Cachorro, Gato, Coelho" 
+                        maxlength="40"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="raca" class="required">Raça (se souber)</label>
+                    <input 
+                        type="text" 
+                        id="raca" 
+                        placeholder="Ex: Poodle, Persa, Mestiço" 
+                        maxlength="60"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="data" class="required">Data do Fato</label>
+                        <input 
+                            type="date" 
+                            id="data" 
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="localizacao" class="required">Localização</label>
+                        <input 
+                            type="text" 
+                            id="localizacao" 
+                            placeholder="Rua/Bairro, Cidade" 
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao" class="required">Descrição Detalhada</label>
+                    <textarea 
+                        id="descricao" 
+                        placeholder="Descreva características do animal: cor, tamanho, marcas especiais, acessórios..."
+                        maxlength="1000"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="foto">Foto (URL ou Base64)</label>
+                    <input 
+                        type="text" 
+                        id="foto" 
+                        placeholder="Cole aqui a URL da foto ou Base64" 
+                        maxlength="2000"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    Publicar Reporte
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        const form = document.getElementById('reportForm');
+        const messageDiv = document.getElementById('reportMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const statusSelect = document.getElementById('status');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleReport();
+        });
+
+        // Atualizar label do status
+        statusSelect.addEventListener('change', () => {
+            const header = document.querySelector('.header p');
+            if (statusSelect.value === 'perdido') {
+                header.textContent = 'Achados e Perdidos - 🔴 Reportar Perdido';
+            } else if (statusSelect.value === 'encontrado') {
+                header.textContent = 'Achados e Perdidos - 🟢 Reportar Encontrado';
+            } else {
+                header.textContent = 'Achados e Perdidos';
+            }
+        });
+
+        async function handleReport() {
+            const status = document.getElementById('status').value;
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const telefone = document.getElementById('telefone').value.trim();
+            const animal = document.getElementById('animal').value.trim();
+            const raca = document.getElementById('raca').value.trim();
+            const data = document.getElementById('data').value;
+            const localizacao = document.getElementById('localizacao').value.trim();
+            const descricao = document.getElementById('descricao').value.trim();
+            const foto = document.getElementById('foto').value.trim() || null;
+
+            // Validações
+            if (!status || !nome || !email || !telefone || !animal || !raca || !data || !localizacao || !descricao) {
+                showMessage('Por favor, preencha todos os campos obrigatórios', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            showMessage('Publicando reporte...', 'loading');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/reports`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        status: status,
+                        name: nome,
+                        animal: animal,
+                        location: localizacao,
+                        date: data,
+                        description: `Raça: ${raca}\nTelefone: ${telefone}\nEmail: ${email}\n\n${descricao}`,
+                        photo: foto
+                    })
+                });
+
+                const data_response = await response.json();
+
+                if (response.ok) {
+                    const tipoTexto = status === 'perdido' ? '🔴 PERDIDO' : '🟢 ENCONTRADO';
+                    showMessage(`✅ Reporte de ${tipoTexto} publicado com sucesso!`, 'success');
+                    form.reset();
+                    
+                    setTimeout(() => {
+                        alert(`Sua informação sobre o ${animal} foi publicada!\n\nObrigado por ajudar a reencontrar animais perdidos.`);
+                    }, 1500);
+                } else {
+                    showMessage(data_response.error || 'Erro ao publicar reporte.', 'error');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                showMessage('Erro ao conectar com o servidor.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+        }
+
+        console.log('✅ Formulário de ACHADOS/PERDIDOS carregado');
+    </script>
+</body>
+</html>

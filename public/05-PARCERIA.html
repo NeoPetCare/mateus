@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoPetCare - Parceria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #073b5c;
+            --primary-light: #0d5a8f;
+            --accent: #ff6b35;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --border-gray: #ddd;
+            --light-gray: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Manrope', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 550px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(7, 59, 92, 0.1);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.success {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            border-left: 4px solid var(--success);
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+            border-left: 4px solid var(--danger);
+            display: block;
+        }
+
+        .message.loading {
+            background: rgba(7, 59, 92, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(7, 59, 92, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-box {
+            background: var(--light-gray);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .checkbox-group {
+            background: var(--light-gray);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+            margin-bottom: 10px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label:last-child {
+            margin-bottom: 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐾 NeoPetCare</h1>
+            <p>Parceria com NeoPetCare</p>
+        </div>
+
+        <div class="content">
+            <form id="parceríaForm">
+                <div id="parceríaMessage" class="message"></div>
+
+                <div class="info-box">
+                    Junte-se a nossa rede de parceiros comprometidos em proteger e cuidar de animais
+                </div>
+
+                <div class="form-group">
+                    <label for="organizacao" class="required">Nome da Organização</label>
+                    <input 
+                        type="text" 
+                        id="organizacao" 
+                        placeholder="ONG Proteção Animal ou Clínica Veterinária" 
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="tipo" class="required">Tipo de Parceria</label>
+                    <select id="tipo" required>
+                        <option value="">Selecione o tipo de parceria</option>
+                        <option value="ONG ou protetor">🤝 ONG ou Protetor de Animais</option>
+                        <option value="Clínica veterinária">🏥 Clínica Veterinária</option>
+                        <option value="Pet shop">🏪 Pet Shop</option>
+                        <option value="Empresa">🏢 Empresa/Patrocinador</option>
+                        <option value="Voluntário">👥 Voluntário Individual</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="responsavel" class="required">Responsável</label>
+                    <input 
+                        type="text" 
+                        id="responsavel" 
+                        placeholder="Nome da pessoa responsável" 
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="required">E-mail</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="contato@organizacao.com" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone" class="required">Telefone</label>
+                    <input 
+                        type="tel" 
+                        id="telefone" 
+                        placeholder="(31) 99999-9999" 
+                        pattern="[\d\s\-\(\)]+"
+                        maxlength="20"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="localizacao" class="required">Localização</label>
+                    <input 
+                        type="text" 
+                        id="localizacao" 
+                        placeholder="Belo Horizonte, MG" 
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="website">Website (opcional)</label>
+                    <input 
+                        type="url" 
+                        id="website" 
+                        placeholder="https://suaorganizacao.com.br" 
+                        maxlength="200"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao" class="required">Descrição da Organização</label>
+                    <textarea 
+                        id="descricao" 
+                        placeholder="Conte sobre sua organização, experiência com animais e o que oferece..."
+                        maxlength="500"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="check-animais">
+                        <span>Temos experiência com resgate de animais</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="check-adocao">
+                        <span>Participamos de processos de adoção</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="check-voluntario">
+                        <span>Aceitamos voluntários</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="check-doacoes">
+                        <span>Aceitamos doações</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    Registrar Parceria
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        const form = document.getElementById('parceríaForm');
+        const messageDiv = document.getElementById('parceríaMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleParceria();
+        });
+
+        async function handleParceria() {
+            const organizacao = document.getElementById('organizacao').value.trim();
+            const tipo = document.getElementById('tipo').value;
+            const responsavel = document.getElementById('responsavel').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const telefone = document.getElementById('telefone').value.trim();
+            const localizacao = document.getElementById('localizacao').value.trim();
+            const website = document.getElementById('website').value.trim();
+            const descricao = document.getElementById('descricao').value.trim();
+
+            // Validações
+            if (!organizacao || !tipo || !responsavel || !email || !telefone || !localizacao || !descricao) {
+                showMessage('Por favor, preencha todos os campos obrigatórios', 'error');
+                return;
+            }
+
+            if (descricao.length < 20) {
+                showMessage('Por favor, descreva sua organização com mais detalhes', 'error');
+                return;
+            }
+
+            // Coletar checkboxes
+            const checkboxes = [];
+            if (document.getElementById('check-animais').checked) checkboxes.push('Resgate');
+            if (document.getElementById('check-adocao').checked) checkboxes.push('Adoção');
+            if (document.getElementById('check-voluntario').checked) checkboxes.push('Voluntários');
+            if (document.getElementById('check-doacoes').checked) checkboxes.push('Doações');
+
+            submitBtn.disabled = true;
+            showMessage('Registrando parceria...', 'loading');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/partners`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        organization: organizacao,
+                        partnerType: tipo,
+                        phone: telefone,
+                        location: localizacao,
+                        description: `Responsável: ${responsavel}\nEmail: ${email}\nWebsite: ${website || 'Não informado'}\n\n${descricao}\n\nServiços: ${checkboxes.join(', ')}`
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage('✅ Parceria registrada com sucesso! 🤝', 'success');
+                    form.reset();
+                    
+                    setTimeout(() => {
+                        alert('Obrigado por se registrar como parceiro!\n\nEntraremos em contato em breve para confirmar a parceria.');
+                    }, 1500);
+                } else {
+                    showMessage(data.error || 'Erro ao registrar parceria.', 'error');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                showMessage('Erro ao conectar com o servidor.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+        }
+
+        console.log('✅ Formulário de PARCERIA carregado');
+    </script>
+</body>
+</html>

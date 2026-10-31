@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoPetCare - Adoção</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #073b5c;
+            --primary-light: #0d5a8f;
+            --accent: #ff6b35;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --border-gray: #ddd;
+            --light-gray: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Manrope', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-dark);
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 550px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-gray);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(7, 59, 92, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger);
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.success {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+            border-left: 4px solid var(--success);
+            display: block;
+        }
+
+        .message.error {
+            background: rgba(231, 76, 60, 0.1);
+            color: #c0392b;
+            border-left: 4px solid var(--danger);
+            display: block;
+        }
+
+        .message.loading {
+            background: rgba(7, 59, 92, 0.1);
+            color: var(--primary);
+            border-left: 4px solid var(--primary);
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(7, 59, 92, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .info-box {
+            background: var(--light-gray);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            border-left: 3px solid var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐾 NeoPetCare</h1>
+            <p>Registre seu interesse em adotar</p>
+        </div>
+
+        <div class="content">
+            <form id="adocaoForm">
+                <div id="adocaoMessage" class="message"></div>
+
+                <div class="info-box">
+                    Compartilhe um pouco sobre você e seu interesse em oferecer um lar amoroso
+                </div>
+
+                <div class="form-group">
+                    <label for="nome" class="required">Seu Nome Completo</label>
+                    <input 
+                        type="text" 
+                        id="nome" 
+                        placeholder="João Silva" 
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" class="required">E-mail</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            placeholder="seu@email.com" 
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone" class="required">Telefone</label>
+                        <input 
+                            type="tel" 
+                            id="telefone" 
+                            placeholder="(31) 99999-9999" 
+                            pattern="[\d\s\-\(\)]+"
+                            maxlength="20"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cidade" class="required">Cidade</label>
+                    <input 
+                        type="text" 
+                        id="cidade" 
+                        placeholder="Belo Horizonte, MG" 
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="animal" class="required">Tipo de Animal de Interesse</label>
+                    <input 
+                        type="text" 
+                        id="animal" 
+                        placeholder="Ex: Gato, Cachorro, Coelho" 
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="experiencia" class="required">Experiência com Animais</label>
+                    <textarea 
+                        id="experiencia" 
+                        placeholder="Conte sobre sua experiência anterior com animais de estimação..."
+                        maxlength="500"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem" class="required">Mensagem de Interesse</label>
+                    <textarea 
+                        id="mensagem" 
+                        placeholder="Por que você quer adotar? O que você pode oferecer?"
+                        maxlength="1000"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    Registrar Interesse
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        const form = document.getElementById('adocaoForm');
+        const messageDiv = document.getElementById('adocaoMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await handleAdocao();
+        });
+
+        async function handleAdocao() {
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const telefone = document.getElementById('telefone').value.trim();
+            const cidade = document.getElementById('cidade').value.trim();
+            const animal = document.getElementById('animal').value.trim();
+            const experiencia = document.getElementById('experiencia').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+
+            // Validações
+            if (!nome || !email || !telefone || !cidade || !animal || !experiencia || !mensagem) {
+                showMessage('Por favor, preencha todos os campos', 'error');
+                return;
+            }
+
+            if (experiencia.length < 10) {
+                showMessage('Por favor, descreva sua experiência com mais detalhes', 'error');
+                return;
+            }
+
+            if (mensagem.length < 20) {
+                showMessage('Por favor, detalhe melhor sua mensagem (mínimo 20 caracteres)', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            showMessage('Registrando seu interesse...', 'loading');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/adoptions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: nome,
+                        email: email,
+                        phone: telefone,
+                        city: cidade,
+                        pet: animal,
+                        message: `Experiência: ${experiencia}\n\nMensagem: ${mensagem}`
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage('✅ Seu interesse foi registrado com sucesso! 🐾', 'success');
+                    form.reset();
+                    
+                    setTimeout(() => {
+                        alert('Obrigado por registrar seu interesse!\n\nEntraremos em contato em breve.');
+                    }, 1500);
+                } else {
+                    showMessage(data.error || 'Erro ao registrar interesse.', 'error');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                showMessage('Erro ao conectar com o servidor.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        function showMessage(message, type) {
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+        }
+
+        console.log('✅ Formulário de ADOÇÃO carregado');
+    </script>
+</body>
+</html>
