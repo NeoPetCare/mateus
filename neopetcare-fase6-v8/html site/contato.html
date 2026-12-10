@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#073b5c" />
+  <meta name="description" content="Fale com o NeoPetCare pelo formulário. Não publicamos e-mail nem WhatsApp para evitar spam." />
+  <meta property="og:title" content="Contato | NeoPetCare" />
+  <meta property="og:type" content="website" />
+  <title>Contato | NeoPetCare</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="contraste.js"></script>
+  <script type="module" src="pagina.js"></script>
+  <script type="module" src="contato.js"></script>
+</head>
+<body>
+  <!-- Ícones usados no site inteiro. Cada <svg><use href="#i-nome"/></svg> aponta para um deles. -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.6 5.5 4.5 9.4 10 10-5.5.6-9.4 4.5-10 10-.6-5.5-4.5-9.4-10-10 5.5-.6 9.4-4.5 10-10z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></g></symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="11" r="2.1"/><circle cx="9" cy="6" r="2.1"/><circle cx="15" cy="6" r="2.1"/><circle cx="19" cy="11" r="2.1"/><path d="M12 12c-3 0-6 3.5-6 6 0 1.7 1.3 2.5 3 2.5 1 0 2-.5 3-.5s2 .5 3 .5c1.7 0 3-.8 3-2.5 0-2.5-3-6-6-6z"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></g></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.4-3.4-8-6.2-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3.8-3.6 6.6-8 10z"/></g></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></g></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="NeoPetCare, início">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+        <span class="brand-text"><strong>Neo<span>Pet</span>Care</strong><small>Cuidar. Conectar. Transformar.</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="index.html#adote">Adote</a>
+        <a href="index.html#achados-perdidos">Achados e perdidos</a>
+        <a href="index.html#wikipet">WikiPet</a>
+        <a href="petshop.html">Petshop</a>
+        <a href="index.html#participe">Participe</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <button class="button-small contrast-toggle" type="button" aria-pressed="false" data-contrast-toggle>Alto contraste</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page-main">
+    <section class="page-hero">
+      <p class="eyebrow">Contato</p>
+      <h1>Fale com a gente</h1>
+      <p class="page-lead">Mande sua mensagem por aqui e respondemos pelo e-mail que você informar. Não publicamos e-mail nem WhatsApp do projeto, para evitar spam e golpes.</p>
+    </section>
+
+    <section class="page-section contact-layout">
+      <form class="contact-form" id="contact-form" novalidate>
+        <label>Seu nome
+          <input name="name" required minlength="2" maxlength="100" autocomplete="name" />
+        </label>
+        <label>Seu e-mail
+          <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="voce@exemplo.com" />
+        </label>
+        <label>Assunto
+          <select name="subject" required>
+            <option value="">Escolha um assunto</option>
+            <option value="duvida">Dúvida</option>
+            <option value="adocao">Adoção</option>
+            <option value="doacao">Doação por PIX</option>
+            <option value="ocorrencia">Achados e perdidos</option>
+            <option value="parceria">Parceria (ONG, protetor, clínica ou petshop)</option>
+            <option value="privacidade">Meus dados e privacidade</option>
+            <option value="outro">Outro assunto</option>
+          </select>
+        </label>
+        <label>Mensagem
+          <textarea name="message" required minlength="10" maxlength="1500" rows="6" placeholder="Conte o que precisa. Não envie senhas nem dados de cartão."></textarea>
+          <span class="field-hint">De 10 a 1500 caracteres.</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" name="acceptPrivacy" required />
+          <span>Li a <a href="privacidade.html">Política de Privacidade</a> e concordo que meus dados sejam usados só para responder esta mensagem.</span>
+        </label>
+        <div class="hp" aria-hidden="true"><label>Não preencha este campo <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <button class="button" type="submit">Enviar mensagem</button>
+        <p class="form-error" role="alert" hidden></p>
+        <p class="form-success" role="status" hidden>Mensagem enviada. Respondemos pelo e-mail que você informou.</p>
+      </form>
+
+      <aside class="contact-aside" aria-labelledby="antes-title">
+        <h2 id="antes-title">Antes de escrever</h2>
+        <ul class="check-list">
+          <li><strong>Adoção:</strong> diga sua cidade e qual pet interessa.</li>
+          <li><strong>Animal perdido ou encontrado:</strong> publique em Achados e perdidos, assim todos veem.</li>
+          <li><strong>Seus dados:</strong> para pedir alteração ou exclusão, escolha "Meus dados e privacidade".</li>
+        </ul>
+        <p class="field-hint">Animal ferido ou em emergência? Procure a clínica veterinária mais próxima. Esta página não é um canal de urgência.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer page-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg></span>
+        <strong>Neo<span>Pet</span>Care</strong>
+        <p>Cuidar. Conectar. Transformar.</p>
+        <p class="footer-note">Três Marias, MG</p>
+      </div>
+      <nav aria-label="Links rápidos">
+        <h3>Navegue</h3>
+        <a href="index.html">Início</a>
+        <a href="index.html#adote">Adote</a>
+        <a href="index.html#achados-perdidos">Achados e perdidos</a>
+        <a href="index.html#transparencia">Transparência</a>
+        <a href="petshop.html">Petshop</a>
+      </nav>
+      <nav aria-label="Sobre o projeto">
+        <h3>Sobre o projeto</h3>
+        <a href="sobre.html">Sobre o NeoPetCare</a>
+        <a href="contato.html">Contato</a>
+        <a href="conta.html">Minha conta</a>
+        <a href="privacidade.html">Privacidade e LGPD</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NeoPetCare. Todos os direitos reservados.</span>
+      <span>Juntos por um mundo melhor para os pets</span>
+    </div>
+  </footer>
+</body>
+</html>

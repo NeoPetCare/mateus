@@ -1,0 +1,25 @@
+{
+  "name": "neopetcare",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Plataforma NeoPetCare com frontend estatico e API Node.js.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check config.js && node --check notify.js && node --check scripts/create-admin.js && node --check \"html site/common.js\" && node --check \"html site/script.js\" && node --check \"html site/admin.js\" && node --check \"html site/conta.js\" && node --check \"html site/contato.js\" && node --check \"html site/pagina.js\" && node --check \"html site/privacidade.js\" && node --check \"html site/moderacao.js\" && node --check \"html site/contraste.js\"",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test tests/api.test.mjs tests/listas.test.mjs tests/pix.test.mjs tests/notify.test.mjs tests/config.test.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "nodemailer": "^10.3.1",
+    "pg": "^8.16.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.10",
+    "@electric-sql/pglite-socket": "^0.2.13"
+  }
+}

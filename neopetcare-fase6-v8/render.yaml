@@ -1,0 +1,65 @@
+# Render Blueprint do NeoPetCare: descreve o serviço Node e o banco PostgreSQL de produção.
+#
+# Como usar: no Render, New → Blueprint, escolha o repositório NeoPetCare/mateus (já privado) e o branch main.
+# O Render pede os valores marcados com "sync: false". Eles ficam só no painel do Render, nunca neste arquivo.
+#
+# Planos: o banco GRATUITO do Render expira em 30 dias e não tem backup. Por isso o banco aqui é pago.
+# Valores de referência (5/11/2026): web "starter" US$ 7/mês, banco "basic-256mb" US$ 6/mês. Confira na página de preços.
+# Cada plano é uma linha só; para trocar, mude o campo "plan".
+
+services:
+  - type: web
+    name: neopetcare
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # Deploy manual até o primeiro teste: o site não sobe sozinho a cada push.
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      # O Render fica na frente do Node: o IP real do visitante vem no cabeçalho X-Forwarded-For.
+      - key: TRUST_PROXY
+        value: "true"
+      - key: PUBLIC_CITY
+        value: "Três Marias, MG"
+      - key: PIX_CITY
+        value: "Tres Marias"
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      # URL interna do banco (mesma região). Sem SSL extra: se mudar para a URL externa, defina DATABASE_SSL=true.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: neopetcare-db
+          property: connectionString
+      # Pedidos ao criar o Blueprint:
+      - key: PUBLIC_URL
+        sync: false          # https://seu-dominio (o endereço final do site)
+      - key: PIX_KEY
+        sync: false
+      - key: PIX_RECEIVER_NAME
+        sync: false
+      - key: SMTP_HOST
+        sync: false          # ex.: smtp.gmail.com
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false          # senha de app do Gmail, não a senha normal
+      - key: SMTP_FROM
+        sync: false
+      - key: NOTIFY_EMAIL
+        sync: false          # para onde vão os avisos da moderação
+
+databases:
+  - name: neopetcare-db
+    databaseName: neopetcare
+    user: neopetcare
+    plan: basic-256mb
+    region: Brail
